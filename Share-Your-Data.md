@@ -1,0 +1,1 @@
+This page introduce how to share your data to enable data cooperation.
