@@ -51,7 +51,7 @@ $M(h)=\lbrace\mathsf{Pk}_p, U, D\rbrace$
     * $m$ 为参数明文;
     * $I$ 为唯一标识，用于区分不同的API调用;
     * $U$ 为API的URL;
-    * $M$ 为加密的参数， $m = \mathsf{Enc}(\mathsf(Pk)_p, m) $, 此处 $\mathsf(Pk)_p$ 为数据提供方的枢公钥;
+    * $M$ 为加密的参数， $m = \mathsf{Enc}(\mathsf{Pk}_p, m) $, 此处 $\mathsf{Pk}_p$ 为数据提供方的枢公钥;
     * $\mathsf{Pk}_\iota$ 为EAnalyzer的内部公钥。
 
 3. 将加密后API请求， $\digamma(h, m)$ ,转交给FAPI Dispatcher,由其查找相应的FAPI Proxy，并发送给具体的FAPI Proxy;
