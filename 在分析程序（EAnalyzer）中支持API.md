@@ -9,7 +9,7 @@
 - 数据提供方：以API形式或数据集形式提供数据，与以往一样，数据提供方持有枢钥。
 - API：指HTTP API，这里是一个简单的[Github的API](https://docs.github.com/en/rest/teams/teams?apiVersion=2022-11-28)，一个API可能有参数，也可能没有参数。API的参数通常可以描述为一个字典（dictionary），其中key,value均为字符串。
 - APIMeta：用于描述数据提供方给出的API，其中的信息包括数据提供方的枢公钥、API URL、 API说明、API 参数列表、API结果描述。对一个API $h$，我们将其APIMeta记为
-$M(h)=\{\mathsf{Pk}_p, U, D\}$
+$M(h)=\lbrace\mathsf{Pk}_p, U, D\rbrace$
 其中 $\mathsf{Pk}_p$ 为数据提供方的枢公钥， $U$ 为API的URL, $D$ 为API的描述信息，包括API说明，API参数列表，API描述结果。
 
 其他概念，例如典钥，枢私钥转发，EKeyMgr，都沿用以往的概念。
@@ -44,7 +44,7 @@ $M(h)=\{\mathsf{Pk}_p, U, D\}$
 ![FAPI-design-API call drawio](https://github.com/YeeZTech/YeeZ-Privacy-Computing/assets/2069991/9a6bc525-05d9-4c86-b6eb-701d460b8aba)
 
 1. 用户发起请求，注意，用户的请求不一定是直接的API请求，也可能是一个计算请求，该计算请求间接的需要使用数据提供方的API;用户请求可能是加密的或非加密的;
-2. 在EAnalyzer中生成相应的API请求，在生成API请求时，EAnalyzer需要从FAPI Dispatcher中获取对应的APIMeta，并使用APIMeta中的枢公钥加密相应的参数，并形成加密的API请求，记为 $\digamma(h, m)=\{I, U, M, \mathsf{Pk}_\iota\}$ , 其中
+2. 在EAnalyzer中生成相应的API请求，在生成API请求时，EAnalyzer需要从FAPI Dispatcher中获取对应的APIMeta，并使用APIMeta中的枢公钥加密相应的参数，并形成加密的API请求，记为 $\digamma(h, m)=\lbrace I, U, M, \mathsf{Pk}_\iota \rbrace$ , 其中
     * $h$ 为对应的API;
     * $m$ 为参数明文;
     * $I$ 为唯一标识，用于区分不同的API调用;
@@ -56,7 +56,7 @@ $M(h)=\{\mathsf{Pk}_p, U, D\}$
 4. FAPI Proxy接收加密API请求，使用APIMeta中对应的枢私钥解密后，得到明文API请求;
 5. FAPI Proxy发送请求;
 6. FAPI Proxy获得请求结果 $r$ ，并使用加密请求中的内部公钥加密结果，也就是说，对于加密请求 $\digamma(h, m)$ , 其结果记为
-$\Gamma(h, m, r)=\{I, U, R\}$ ，其中
+$\Gamma(h, m, r)=\lbrace I, U, R \rbrace$ ，其中
     *  $R$ 为加密结果，即 $R=\mathsf{Enc}(\mathsf{Pk}_\iota, r)$。
 7. 发送 $\Gamma(h, m, r)$ 给FAPI Dispatcher，此处需要同时将相应的枢私钥转发信息发送给FAPI Dispatcher;
 8. 转发给相应的EAnalyzer,以及枢私钥转发;
