@@ -70,6 +70,10 @@ $\Gamma(h, m, r)=\lbrace I, U, R \rbrace$ ，其中
 
 注意，使用区块链会带来一定的性能损失，降低调用API的性能，因此，应酌情考虑。
 
+## 使用FAPI Proxy
+
+## 在EAnalyzer中调用API
+
 ## 源文件
 
 本文图片使用drawio绘制，源文件如下
