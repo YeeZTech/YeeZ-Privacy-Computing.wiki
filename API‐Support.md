@@ -54,7 +54,7 @@ $M(h)=\lbrace\mathsf{Pk}_p, U, D\rbrace$
     * $M$ 为加密的参数， $M = \mathsf{Enc}(\mathsf{Pk}_p, m)$, 此处 $\mathsf{Pk}_p$ 为数据提供方的枢公钥；
     * $\mathsf{Pk}_\iota$ 为EAnalyzer的内部公钥。
 
-3. 将加密后的API请求$\digamma(h, m)$ 转交给FAPI Dispatcher，由其查找相应的FAPI Proxy，并发送给具体的FAPI Proxy；
+3. 将加密后的API请求 $\digamma(h, m)$ 转交给FAPI Dispatcher，由其查找相应的FAPI Proxy，并发送给具体的FAPI Proxy；
 4. FAPI Proxy接收加密API请求，使用APIMeta中对应的枢私钥解密后，得到明文API请求；
 5. FAPI Proxy发送请求；
 6. FAPI Proxy获得请求结果 $r$ ，并使用加密请求中的内部公钥加密结果，也就是说，对于加密请求 $\digamma(h, m)$ , 其结果记为
